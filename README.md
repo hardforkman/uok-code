@@ -1,6 +1,6 @@
 # UOK Code
 
-**UOK Code** is a native macOS desktop orchestrator, multi-provider LLM router, and local gateway (`:4820` Control Center / `:4821` OpenAI & Anthropic Proxy) for AI coding agents.
+**UOK Code** is a desktop orchestrator, multi-provider LLM router, and local gateway (`:4820` Control Center / `:4821` OpenAI & Anthropic Proxy) for AI coding agents.
 
 > Looking for the standalone CLI rules/skills/hooks kit (**UOK Kit v1**)? See [`hardforkman/uok`](https://github.com/hardforkman/uok).
 
@@ -24,6 +24,31 @@ xattr -cr "/Applications/UOK Code.app"
 ```
 
 3. Launch **UOK Code** from Applications or Spotlight.
+
+---
+
+## Windows (via WSL2)
+
+UOK Code has no native Windows app yet. Windows runs the engine inside WSL2 (Ubuntu) and opens the Control Center in your browser. Open **PowerShell** and run:
+
+```powershell
+irm https://github.com/hardforkman/uok-code/releases/latest/download/install-windows.ps1 | iex
+```
+
+The script checks for WSL2, installs UOK Code, and creates Start-menu and Desktop shortcuts. You get your own local engine; nothing connects to anyone else's server. The installer is tested on clean Ubuntu 24.04 and 26.04 but **not yet on a real Windows computer**; please report problems in Issues.
+
+## Linux server
+
+Run the engine on your own Ubuntu 24.04+ server:
+
+```bash
+curl -fsSLO https://github.com/hardforkman/uok-code/releases/latest/download/install-linux.sh
+bash install-linux.sh
+```
+
+## Phone access
+
+Control sessions from your phone: in **Settings, Phone**, choose all sessions or one, press the button, and scan the QR code. The code works once and is valid for 24 hours. Needs [Tailscale](https://tailscale.com) on the server and the phone.
 
 ---
 
