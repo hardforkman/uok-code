@@ -50,6 +50,7 @@ jobs:
       - name: Build app
         run: |
           python -m pip install --quiet uv
+          mkdir -p "$RUNNER_TEMP/out"
           cd src/v2
           UOK_MAC_PORTABLE=1 bash scripts/build_macos_app.sh "$RUNNER_TEMP/out/UOK Code.app"
       - name: Zip and verify
